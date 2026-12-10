@@ -14,6 +14,15 @@ is made of full adders, ripple-carry adders and a Baugh-Wooley signed multiplier
 | 101 | PMADDWD | 4 signed 16 x 16 products, adjacent pairs summed into 2 x 32 bits |
 | 110, 111 | - | result is 0 |
 
+## Architecture
+![Top-level block diagram](docs/images/block-diagram.png)
+
+| One byte lane (add / subtract with saturation) | Packed word multiplier unit |
+|---|---|
+| ![Byte lane](docs/images/byte-lane.png) | ![Word unit](docs/images/word-unit.png) |
+
+Diagrams from the [design documentation](docs/MMX_Documentation.pdf).
+
 ## Structure
 `MMX_UNIT.srcs/sources_1/new/`
 - `full_adder.vhd`, `ripple_adder.vhd` (generic width N)
@@ -27,6 +36,8 @@ is made of full adders, ripple-carry adders and a Baugh-Wooley signed multiplier
 `MMX_UNIT.srcs/sim_1/new/`
 - `tb_mmx_unit.vhd`: the 14 directed test vectors from the documentation (all pass)
 - `tb_random.vhd`: 400 random vectors checked against a behavioural reference model (all pass)
+
+![Simulation results](docs/images/simulation.png)
 
 Open `MMX_UNIT.xpr` in Vivado and run a behavioural simulation with either testbench as top.
 
